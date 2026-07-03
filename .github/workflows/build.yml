@@ -1,0 +1,53 @@
+name: Build MusicPlayer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            targets: deb
+          - os: windows-latest
+            targets: msi
+          - os: macos-latest
+            targets: dmg
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: latest
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Instalar dependencias de sistema (solo Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt update
+          sudo apt install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: Instalar Pake CLI
+        run: pnpm install -g pake-cli
+
+      - name: Empaquetar
+        run: pake ./index.html --name MusicPlayer --use-local-file --targets ${{ matrix.targets }}
+        shell: bash
+
+      - name: Subir artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: MusicPlayer-${{ matrix.os }}
+          path: |
+            *.deb
+            *.msi
+            *.dmg
