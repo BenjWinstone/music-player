@@ -159,3 +159,50 @@ input[type="range"]::-moz-range-thumb {
 #volume {
   flex: 1;
 }
+
+/* --- Importar / Playlist --- */
+.import-section {
+  margin-top: 18px;
+}
+
+.import-btn {
+  display: inline-block;
+  background: #f0edff;
+  color: #6a4cff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.import-btn:hover {
+  background: #e0dbff;
+}
+
+#playlist {
+  list-style: none;
+  margin-top: 14px;
+  max-height: 140px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+#playlist li {
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #555;
+  transition: background 0.15s ease;
+}
+
+#playlist li:hover {
+  background: #f5f5f5;
+}
+
+#playlist li.active {
+  background: #f0edff;
+  color: #6a4cff;
+  font-weight: 600;
+}

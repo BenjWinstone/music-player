@@ -14,6 +14,9 @@ const durationEl = document.getElementById("duration");
 const volume = document.getElementById("volume");
 const volIcon = document.getElementById("vol-icon");
 
+const fileInput = document.getElementById("file-input");
+const playlistEl = document.getElementById("playlist");
+
 // --- Playlist ---
 // Reemplaza src y cover con tus propios archivos en /songs y /images
 const songs = [
@@ -43,7 +46,55 @@ function loadSong(index) {
   progress.value = 0;
   currentTimeEl.textContent = "0:00";
   durationEl.textContent = "0:00";
+  renderPlaylist();
 }
+
+// --- Renderiza la lista de canciones cargadas ---
+function renderPlaylist() {
+  playlistEl.innerHTML = "";
+  songs.forEach((song, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${song.name} — ${song.artist}`;
+    if (i === songIndex) li.classList.add("active");
+    li.addEventListener("click", () => {
+      songIndex = i;
+      loadSong(songIndex);
+      playSong();
+    });
+    playlistEl.appendChild(li);
+  });
+}
+
+// --- Importar audios locales ---
+// Usa File API: cada archivo se convierte en una blob URL con
+// URL.createObjectURL(), que el <audio> puede reproducir directo,
+// sin necesidad de subir el archivo a ningún servidor.
+fileInput.addEventListener("change", (e) => {
+  const files = Array.from(e.target.files);
+
+  files.forEach((file) => {
+    const blobUrl = URL.createObjectURL(file);
+    // nombre del archivo sin extensión, como fallback de título
+    const name = file.name.replace(/\.[^/.]+$/, "");
+
+    songs.push({
+      name: name,
+      artist: "Importado",
+      src: blobUrl,
+      cover: "images/cover.jpg" // sin metadata de portada por ahora
+    });
+  });
+
+  renderPlaylist();
+
+  // Si no había nada cargado antes, reproduce el primero importado
+  if (songs.length === files.length) {
+    songIndex = 0;
+    loadSong(songIndex);
+  }
+
+  fileInput.value = ""; // permite reimportar el mismo archivo si hace falta
+});
 
 function playSong() {
   audio.play();
