@@ -19,10 +19,7 @@ const playlistEl = document.getElementById("playlist");
 
 // --- Playlist ---
 // Reemplaza src y cover con tus propios archivos en /songs y /images
-const songs = [
-  { name: "Song Title 1", artist: "Artist 1", src: "songs/song1.mp3", cover: "images/cover.jpg" },
-  { name: "Song Title 2", artist: "Artist 2", src: "songs/song2.mp3", cover: "images/cover.jpg" }
-];
+const songs = [];
 
 let songIndex = 0;
 let isPlaying = false;
@@ -170,4 +167,6 @@ function updateVolIcon() {
 }
 
 // --- Inicializar ---
-loadSong(songIndex);
+if (songs.length > 0) {
+  loadSong(songIndex);
+}
