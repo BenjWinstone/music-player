@@ -71,7 +71,7 @@ body {
 
 .player{
   background-color: #5F81E1;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
 .player.hidden-bg{
@@ -332,13 +332,14 @@ input[type="range"]::-webkit-slider-thumb {
   top: 0;
   transform: translate(-50%, 100%);
   z-index: 99;
-  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.playlist-panel::before{
+.playlist-body::before{
 content: "";
 position: absolute;
 top: 0;
+width: calc(100% + 52px);
 left: -26px;
 height: 25px;
 
@@ -423,9 +424,9 @@ background: linear-gradient(to top,
   flex: 1;
   margin: 15px 0;
   display: flex;
-  flex-direction: column;
-  overflow: hidden;     
-  position: relative;         
+  flex-direction: column;     
+  position: relative;    
+  min-height: 0;     
 }
 
 
